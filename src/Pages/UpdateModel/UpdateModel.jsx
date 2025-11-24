@@ -1,10 +1,29 @@
+import { use, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useLoaderData } from "react-router";
 import Swal from "sweetalert2";
+import { AuthContext } from "../../context/AuthContext";
+import { useParams } from "react-router";
+
 
 const UpdateModel = () => {
-  const data = useLoaderData();
-  const model = data.result;
+  const { user } = use(AuthContext)
+  const { id } = useParams();
+  const [model, setModel] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+      fetch(`http://localhost:3000/models/${id}`, {
+        headers: {
+          authorization: `Bearer ${user.accessToken}`
+        }
+      })
+        .then(res => res.json())
+        .then(data => {
+          console.log(data);
+          setModel(data.result);
+          setLoading(false);
+        })
+    }, [user, id])
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -33,6 +52,9 @@ const UpdateModel = () => {
       });
   };
 
+  if (loading) {
+    return <div> Loading...</div>;
+  }
 
   return (
     <div className="card bg-base-100 w-full max-w-md mx-auto shadow-2xl rounded-2xl">

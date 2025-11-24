@@ -52,7 +52,7 @@ export const router = createBrowserRouter([
         ),
       },
 
-       {
+      {
         path: "/my-models",
         element: (
           <PrivateRoute>
@@ -61,7 +61,7 @@ export const router = createBrowserRouter([
         ),
       },
 
-       {
+      {
         path: "/my-downloads",
         element: (
           <PrivateRoute>
@@ -70,14 +70,14 @@ export const router = createBrowserRouter([
         ),
       },
 
-        {
+      {
         path: "/update-model/:id",
         element: (
           <PrivateRoute>
             <UpdateModel />
           </PrivateRoute>
         ),
-        loader:({params}) => fetch(`http://localhost:3000/models/${params.id}`)
+       
       },
       {
         path: "/auth/login",
